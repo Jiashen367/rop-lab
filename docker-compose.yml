@@ -1,0 +1,19 @@
+name: rop-lab
+
+services:
+  rop-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rop-lab:ubuntu20.04-amd64
+    container_name: rop-lab
+    platform: linux/amd64
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
