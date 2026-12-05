@@ -12,5 +12,5 @@ peda-session-*.txt
 
 # Build & temporary outputs
 04_mitigation_lab/build/
-results/*.tmp
+results/
 .DS_Store
