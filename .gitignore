@@ -1,0 +1,16 @@
+# Python & pwntools artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+core
+core.*
+vgcore.*
+peda-session-*.txt
+.gdb_history
+*.log
+
+# Build & temporary outputs
+mitigation_lab/build/
+results/*.tmp
+.DS_Store
