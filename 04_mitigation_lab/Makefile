@@ -27,9 +27,9 @@ $(BUILD_DIR)/vuln_nx: vuln.c
 $(BUILD_DIR)/vuln_canary: vuln.c
 	$(CC) -m32 -O0 -fstack-protector-all -z noexecstack -no-pie -Wl,-z,relro -o $@ $<
 
-# 4. PIE + NX (no Canary)
+# 4. PIE + NX (Partial RELRO, no Canary)
 $(BUILD_DIR)/vuln_pie: vuln.c
-	$(CC) -m32 -O0 -fno-stack-protector -z noexecstack -fPIE -pie -Wl,-z,relro -o $@ $<
+	$(CC) -m32 -O0 -fno-stack-protector -z noexecstack -fPIE -pie -Wl,-z,relro,-z,lazy -o $@ $<
 
 # 5. Full hardened: Full RELRO + Canary + NX + PIE
 $(BUILD_DIR)/vuln_full: vuln.c
